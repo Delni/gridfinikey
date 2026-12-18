@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gridfinikey</title>
+<meta name="description" content="Gridfinity bins for keycaps, designed in your browser.">
+<meta name="theme-color" content="#2357d6">
+<!--META-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232357d6'/%3E%3Cpath d='M14 6h4v8h8v4h-8v8h-4v-8H6v-4h8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<!--STYLE--></head><body><div class="w">
+<header><h1 class="wm">Gridfini<b>key</b></h1><span class="mut" data-i18n="tag"></span><span class="sp"></span>
+<span class="chip" id="cW"></span><span class="chip" id="cD"></span><span class="chip" id="cH"></span>
+<span class="seg"><button data-l="en">🇬🇧 EN</button><button data-l="fr">🇫🇷 FR</button></span>
+<button class="rnd" id="ab" data-i18n-aria="about">ⓘ</button>
+<button class="pri" id="ex" data-i18n="exp"></button></header>
+<main><aside>
+<div class="card"><h2><span data-i18n="bin"></span> <span id="bt" class="mono"></span></h2><div class="g3">
+<label><span data-i18n="w"></span><input type="number" data-s="nx" min="1" max="7" step="1"></label>
+<label><span data-i18n="d"></span><input type="number" data-s="ny" min="1" max="7" step="1"></label>
+<label><span data-i18n="h"></span><input type="number" data-s="nh" min="1" max="8" step="0.5"></label></div></div>
+<div class="card" id="add"><h2 data-i18n="add"></h2><div class="pal" id="pk"></div><div class="lb" id="pl"></div><button class="mxb" data-a="m:" id="pm"></button></div>
+<div class="card"><h2 data-i18n="sel"></h2><div id="sel"></div></div>
+<div class="card"><h2 data-i18n="set"></h2><div class="g2">
+<label><span data-i18n="kd"></span><input type="number" data-s="kd" step="0.1"></label><label><span data-i18n="clr"></span><input type="number" data-s="clr" step="0.1"></label>
+<label><span data-i18n="wall"></span><input type="number" data-s="wall" step="0.1"></label><label><span data-i18n="div"></span><input type="number" data-s="div" step="0.1"></label>
+<label><span data-i18n="aw"></span><input type="number" data-s="aw" step="0.01"></label><label><span data-i18n="al"></span><input type="number" data-s="al" step="0.1"></label>
+<label><span data-i18n="ph"></span><input type="number" data-s="ph" step="0.1"></label>
+<label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="mag" style="width:auto"><span data-i18n="mag"></span></label>
+<label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="sig" style="width:auto"><span data-i18n="sig"></span></label>
+<label style="grid-column:1/-1"><span data-i18n="lid"></span><select id="lid"><option value="none" data-i18n="lidN"></option><option value="acrylic" data-i18n="lidA"></option><option value="bin" data-i18n="lidB"></option></select></label>
+<div id="lidf" class="g2" style="grid-column:1/-1" hidden><label style="grid-column:1/-1"><span data-i18n="rrh"></span><input type="number" data-s="rh" step="0.5"></label>
+<div id="acf" class="g2" style="grid-column:1/-1" hidden><label><span data-i18n="rpt"></span><input type="number" data-s="pt" step="0.1"></label><label><span data-i18n="rpc"></span><input type="number" data-s="pc" step="0.1"></label><button id="xp" style="grid-column:1/-1" data-i18n="expPlate"></button></div></div></div></div>
+</aside>
+<section class="work">
+<div class="pane"><div class="ph"><h2 data-i18n="top"></h2><label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px"><input type="checkbox" id="snap" style="width:auto"><span data-i18n="snap"></span></label><button id="au" data-i18n="auto"></button><button id="cl" class="dg" style="color:var(--bad)" data-i18n="clear"></button></div>
+<canvas id="cv" tabindex="0"></canvas><div class="st"><span id="sc"></span><span id="sp" class="pill"></span><span id="se" class="pill" hidden></span><span class="sp"></span><span id="hn"></span></div></div>
+<div class="pane"><div class="ph"><h2 data-i18n="v3"></h2><button id="rv" data-i18n="reset"></button></div><div id="v3"><div id="ph3"></div></div><div class="st"><span id="s3"></span><span id="sl" class="pill bad" hidden></span></div></div>
+</section></main></div><div id="toast" hidden></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" style="font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 8px" data-i18n="about"></h2><div data-i18n-html="abody"></div><button class="pri" id="dc" data-i18n="close"></button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<!--CORE-->
+<!--APP--></body></html>

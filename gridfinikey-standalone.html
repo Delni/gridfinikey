@@ -1,0 +1,2402 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gridfinikey</title>
+<meta name="theme-color" content="#2357d6">
+<meta name="description" content="Gridfinity bins for keycaps, designed in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gridfinikey">
+<meta property="og:title" content="Gridfinikey">
+<meta property="og:description" content="Gridfinity bins for keycaps, designed in your browser.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Top view of a Gridfinity bin with keycap pockets, Cherry MX posts and label recesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gridfinikey">
+<meta name="twitter:description" content="Gridfinity bins for keycaps, designed in your browser.">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232357d6'/%3E%3Cpath d='M14 6h4v8h8v4h-8v8h-4v-8H6v-4h8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --bg: #e8ebf0;
+  --panel: #f7f8fa;
+  --canvas: #fff;
+  --ink: #161a21;
+  --muted: #5b6372;
+  --line: #cdd3dc;
+  --accent: #2357d6;
+  --aw: #dbe4fb;
+  --label: #b8620e;
+  --lw: #f5e4cf;
+  --stem: #0f8a74;
+  --sw: #d5efe9;
+  --bad: #cf2f47;
+  --bw: #fbe0e4;
+  --model: #9fb2d4;
+  --grid: #e3e7ee;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #111419;
+    --panel: #191d25;
+    --canvas: #14181f;
+    --ink: #e5e8ee;
+    --muted: #959eae;
+    --line: #2b313c;
+    --accent: #7097ff;
+    --aw: #1d2949;
+    --label: #f0a24c;
+    --lw: #3a2a17;
+    --stem: #3fd1b3;
+    --sw: #15342e;
+    --bad: #ff6b80;
+    --bw: #3d1d24;
+    --model: #8ea3cc;
+    --grid: #1f242d;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111419;
+  --panel: #191d25;
+  --canvas: #14181f;
+  --ink: #e5e8ee;
+  --muted: #959eae;
+  --line: #2b313c;
+  --accent: #7097ff;
+  --aw: #1d2949;
+  --label: #f0a24c;
+  --lw: #3a2a17;
+  --stem: #3fd1b3;
+  --sw: #15342e;
+  --bad: #ff6b80;
+  --bw: #3d1d24;
+  --model: #8ea3cc;
+  --grid: #1f242d;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.4 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(16px, env(safe-area-inset-left));
+}
+.w {
+  max-width: 1560px;
+  margin: 0 auto;
+}
+.mut {
+  color: var(--muted);
+}
+.mono,
+input,
+kbd {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) 0 12px;
+}
+.wm {
+  font:
+    600 22px 'IBM Plex Mono',
+    monospace;
+  margin: 0;
+}
+.wm b {
+  color: var(--accent);
+  font-weight: 600;
+}
+.sp {
+  flex: 1;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 99px;
+  padding: 2px 10px;
+  font:
+    500 12.5px 'IBM Plex Mono',
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pri {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.seg button {
+  border-radius: 0;
+  padding: 4px 9px;
+}
+.seg button:first-child {
+  border-radius: var(--r) 0 0 var(--r);
+}
+.seg button:last-child {
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.seg [aria-pressed='true'] {
+  background: var(--aw);
+  border-color: var(--accent);
+}
+main {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.work {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+@media (min-width: 1380px) {
+  .work {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+aside {
+  display: grid;
+  gap: 12px;
+}
+.card,
+.pane {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pane {
+  padding: 0;
+  overflow: hidden;
+}
+.ph {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ph h2 {
+  margin: 0;
+  flex: 1;
+}
+.st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pill {
+  border-radius: 99px;
+  padding: 1px 9px;
+  font-weight: 600;
+  background: var(--aw);
+  color: var(--accent);
+}
+.pill.bad {
+  background: var(--bw);
+  color: var(--bad);
+}
+label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+input,
+select {
+  width: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 13px;
+  text-align: right;
+}
+select {
+  font-family: inherit;
+  text-align: left;
+}
+.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.pal button {
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  padding: 6px 0;
+  background: var(--aw);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.lb button {
+  border: 1px dashed var(--label);
+  background: var(--lw);
+  color: var(--label);
+  font-size: 12px;
+}
+.mxb {
+  width: 100%;
+  background: var(--sw);
+  border-color: var(--stem);
+  color: var(--stem);
+  font-weight: 600;
+}
+#cv {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  background: var(--canvas);
+}
+#v3 {
+  position: relative;
+  height: 440px;
+  background: var(--canvas);
+}
+#v3 canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#ph3 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  #v3 {
+    height: 340px;
+  }
+}
+.note {
+  background: var(--grid);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  margin: 8px 0;
+}
+.act {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.act .dg {
+  color: var(--bad);
+}
+kbd {
+  background: var(--grid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 99px;
+  z-index: 9;
+}
+.rnd {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-weight: 600;
+}
+dialog {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 520px;
+  width: calc(100% - 32px);
+  padding: 18px;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+dialog h3 {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+dialog p,
+dialog li {
+  margin: 4px 0;
+}
+dialog a {
+  color: var(--accent);
+}
+dialog .pri {
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style></head><body><div class="w">
+<header><h1 class="wm">Gridfini<b>key</b></h1><span class="mut" data-i18n="tag"></span><span class="sp"></span>
+<span class="chip" id="cW"></span><span class="chip" id="cD"></span><span class="chip" id="cH"></span>
+<span class="seg"><button data-l="en">🇬🇧 EN</button><button data-l="fr">🇫🇷 FR</button></span>
+<button class="rnd" id="ab" data-i18n-aria="about">ⓘ</button>
+<button class="pri" id="ex" data-i18n="exp"></button></header>
+<main><aside>
+<div class="card"><h2><span data-i18n="bin"></span> <span id="bt" class="mono"></span></h2><div class="g3">
+<label><span data-i18n="w"></span><input type="number" data-s="nx" min="1" max="7" step="1"></label>
+<label><span data-i18n="d"></span><input type="number" data-s="ny" min="1" max="7" step="1"></label>
+<label><span data-i18n="h"></span><input type="number" data-s="nh" min="1" max="8" step="0.5"></label></div></div>
+<div class="card" id="add"><h2 data-i18n="add"></h2><div class="pal" id="pk"></div><div class="lb" id="pl"></div><button class="mxb" data-a="m:" id="pm"></button></div>
+<div class="card"><h2 data-i18n="sel"></h2><div id="sel"></div></div>
+<div class="card"><h2 data-i18n="set"></h2><div class="g2">
+<label><span data-i18n="kd"></span><input type="number" data-s="kd" step="0.1"></label><label><span data-i18n="clr"></span><input type="number" data-s="clr" step="0.1"></label>
+<label><span data-i18n="wall"></span><input type="number" data-s="wall" step="0.1"></label><label><span data-i18n="div"></span><input type="number" data-s="div" step="0.1"></label>
+<label><span data-i18n="aw"></span><input type="number" data-s="aw" step="0.01"></label><label><span data-i18n="al"></span><input type="number" data-s="al" step="0.1"></label>
+<label><span data-i18n="ph"></span><input type="number" data-s="ph" step="0.1"></label>
+<label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="mag" style="width:auto"><span data-i18n="mag"></span></label>
+<label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="sig" style="width:auto"><span data-i18n="sig"></span></label>
+<label style="grid-column:1/-1"><span data-i18n="lid"></span><select id="lid"><option value="none" data-i18n="lidN"></option><option value="acrylic" data-i18n="lidA"></option><option value="bin" data-i18n="lidB"></option></select></label>
+<div id="lidf" class="g2" style="grid-column:1/-1" hidden><label style="grid-column:1/-1"><span data-i18n="rrh"></span><input type="number" data-s="rh" step="0.5"></label>
+<div id="acf" class="g2" style="grid-column:1/-1" hidden><label><span data-i18n="rpt"></span><input type="number" data-s="pt" step="0.1"></label><label><span data-i18n="rpc"></span><input type="number" data-s="pc" step="0.1"></label><button id="xp" style="grid-column:1/-1" data-i18n="expPlate"></button></div></div></div></div>
+</aside>
+<section class="work">
+<div class="pane"><div class="ph"><h2 data-i18n="top"></h2><label style="display:flex;grid-auto-flow:column;align-items:center;gap:6px"><input type="checkbox" id="snap" style="width:auto"><span data-i18n="snap"></span></label><button id="au" data-i18n="auto"></button><button id="cl" class="dg" style="color:var(--bad)" data-i18n="clear"></button></div>
+<canvas id="cv" tabindex="0"></canvas><div class="st"><span id="sc"></span><span id="sp" class="pill"></span><span id="se" class="pill" hidden></span><span class="sp"></span><span id="hn"></span></div></div>
+<div class="pane"><div class="ph"><h2 data-i18n="v3"></h2><button id="rv" data-i18n="reset"></button></div><div id="v3"><div id="ph3"></div></div><div class="st"><span id="s3"></span><span id="sl" class="pill bad" hidden></span></div></div>
+</section></main></div><div id="toast" hidden></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" style="font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 8px" data-i18n="about"></h2><div data-i18n-html="abody"></div><button class="pri" id="dc" data-i18n="close"></button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script id="gk">
+/* Gridfinikey geometry core. No DOM access: used by the browser app and by test.js (Node).
+ * GK.build(items, settings) -> closed triangle shells (body, feet, MX posts); GK.stl(shells) -> binary STL.
+ * Units are millimetres. Gridfinity pitch 42 mm, bin = 42n - 0.5, base 4.75 mm. */
+var GK = (function () {
+  var KEYS = [
+    [1, 18],
+    [1.25, 22.8],
+    [1.5, 27.5],
+    [1.75, 32.3],
+    [2, 37.1],
+    [2.25, 41.8],
+    [2.75, 51.4],
+    [6, 113.55],
+    [6.25, 118.3],
+    [6.5, 122.85],
+  ];
+  var r4 = function (v) {
+      return Math.round(v * 1e4) / 1e4;
+    },
+    bin = function (n) {
+      return 42 * n - 0.5;
+    };
+  function size(it, S) {
+    var w, h, d;
+    if (it.t == 'k') {
+      w = it.fw + S.clr;
+      h = 18 + S.clr;
+      d = S.kd;
+    } else if (it.t == 'l') {
+      w = it.w + it.fit;
+      h = it.h + it.fit;
+      d = it.d;
+    } else {
+      w = it.fw + S.clr;
+      h = 18 + S.clr;
+      d = it.rec;
+    }
+    if (it.rot) {
+      var q = w;
+      w = h;
+      h = q;
+    }
+    return { w: w, h: h, d: d };
+  }
+  function rect(it, S) {
+    var s = size(it, S);
+    return { x0: it.x - s.w / 2, x1: it.x + s.w / 2, y0: it.y - s.h / 2, y1: it.y + s.h / 2 };
+  }
+  function sepr(a, b, d) {
+    return Math.max(a.x0 - b.x1, b.x0 - a.x1, a.y0 - b.y1, b.y0 - a.y1) >= d - 1e-3;
+  }
+  function inside(r, S, W, D) {
+    var w = wallEff(S),
+      cr = Math.min(w, 1.2),
+      e = 1e-3,
+      R = 3.75;
+    if (r.x0 < w - e || r.x1 > W - w + e || r.y0 < w - e || r.y1 > D - w + e) return false;
+    return [
+      [r.x0, r.y0],
+      [r.x1, r.y0],
+      [r.x0, r.y1],
+      [r.x1, r.y1],
+    ].every(function (p) {
+      var cx = p[0] < R ? R : p[0] > W - R ? W - R : null,
+        cy = p[1] < R ? R : p[1] > D - R ? D - R : null;
+      return cx === null || cy === null || Math.hypot(p[0] - cx, p[1] - cy) <= R - cr + e;
+    });
+  }
+  function valid(items, S) {
+    var W = bin(S.nx),
+      D = bin(S.ny),
+      rs = items.map(function (i) {
+        return rect(i, S);
+      });
+    return rs.map(function (r, i) {
+      if (!inside(r, S, W, D)) return false;
+      for (var j = 0; j < rs.length; j++) if (j != i && !sepr(r, rs[j], S.div)) return false;
+      return true;
+    });
+  }
+  function sub(a, b) {
+    return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  }
+  function tri(T, a, b, c, n) {
+    var u = sub(b, a),
+      v = sub(c, a),
+      x = u[1] * v[2] - u[2] * v[1],
+      y = u[2] * v[0] - u[0] * v[2],
+      z = u[0] * v[1] - u[1] * v[0];
+    if (x * n[0] + y * n[1] + z * n[2] < 0) T.push([a, c, b]);
+    else T.push([a, b, c]);
+  }
+  function quad(T, a, b, c, d, n) {
+    tri(T, a, b, c, n);
+    tri(T, a, c, d, n);
+  }
+  function sl(C, a, b) {
+    return C.filter(function (y) {
+      return y >= a - 1e-6 && y <= b + 1e-6;
+    });
+  }
+  function zip(T, x0, x1, L, R, z, n) {
+    if (L.length < 2 && R.length < 2) return;
+    var i = 0,
+      j = 0,
+      l0 = L[0],
+      l1 = L[L.length - 1],
+      r0 = R[0],
+      r1 = R[R.length - 1];
+    while (i < L.length - 1 || j < R.length - 1) {
+      var tl = i < L.length - 1 ? (L[i + 1] - l0) / (l1 - l0 || 1) : 9,
+        tr = j < R.length - 1 ? (R[j + 1] - r0) / (r1 - r0 || 1) : 9;
+      if (tl <= tr) {
+        tri(T, [x0, L[i], z], [x1, R[j], z], [x0, L[i + 1], z], n);
+        i++;
+      } else {
+        tri(T, [x0, L[i], z], [x1, R[j], z], [x1, R[j + 1], z], n);
+        j++;
+      }
+    }
+  }
+  function body(P, W, D, H) {
+    var T = [],
+      R = 3.75,
+      N = 6,
+      Bl = [],
+      B = [],
+      k,
+      a,
+      Z = 4.75;
+    for (k = 0; k <= N; k++) {
+      a = ((Math.PI / 2) * k) / N;
+      Bl.push([r4(R - R * Math.cos(a)), r4(R - R * Math.sin(a))]);
+    }
+    B = Bl.concat(
+      Bl.slice()
+        .reverse()
+        .map(function (p) {
+          return [r4(W - p[0]), p[1]];
+        }),
+    );
+    var xs = B.map(function (p) {
+        return p[0];
+      }),
+      Yg = [];
+    P.forEach(function (p) {
+      xs.push(p.x0, p.x1);
+      Yg.push(p.y0, p.y1);
+    });
+    xs = xs
+      .filter(function (v, i, s) {
+        return s.indexOf(v) == i;
+      })
+      .sort(function (a, b) {
+        return a - b;
+      });
+    Yg = Yg.filter(function (v, i, s) {
+      return s.indexOf(v) == i;
+    }).sort(function (a, b) {
+      return a - b;
+    });
+    function lo(x) {
+      for (var i = 0; i < B.length - 1; i++)
+        if (x <= B[i + 1][0] + 1e-9 && B[i + 1][0] > B[i][0])
+          return B[i][1] + ((B[i + 1][1] - B[i][1]) * (x - B[i][0])) / (B[i + 1][0] - B[i][0]);
+      return B[0][1];
+    }
+    var cols = xs.map(function (x) {
+      var l = r4(lo(x)),
+        h = r4(D - l);
+      return {
+        x: x,
+        l: l,
+        h: h,
+        ys: [l].concat(
+          Yg.filter(function (y) {
+            return y > l + 1e-3 && y < h - 1e-3;
+          }),
+          [h],
+        ),
+      };
+    });
+    function wallX(x, ys, z0, z1, n) {
+      for (var i = 0; i < ys.length - 1; i++)
+        quad(T, [x, ys[i], z0], [x, ys[i + 1], z0], [x, ys[i + 1], z1], [x, ys[i], z1], n);
+    }
+    for (var i = 0; i < cols.length - 1; i++) {
+      var c0 = cols[i],
+        c1 = cols[i + 1],
+        x0 = c0.x,
+        x1 = c1.x;
+      var act = P.filter(function (p) {
+        return p.x0 <= x0 + 1e-6 && p.x1 >= x1 - 1e-6;
+      }).sort(function (a, b) {
+        return a.y0 - b.y0;
+      });
+      zip(T, x0, x1, c0.ys, c1.ys, Z, [0, 0, -1]);
+      var aL = c0.l,
+        aR = c1.l;
+      act.forEach(function (p) {
+        zip(T, x0, x1, sl(c0.ys, aL, p.y0), sl(c1.ys, aR, p.y0), H, [0, 0, 1]);
+        aL = aR = p.y1;
+        zip(T, x0, x1, sl(c0.ys, p.y0, p.y1), sl(c1.ys, p.y0, p.y1), p.f, [0, 0, 1]);
+        quad(T, [x0, p.y0, p.f], [x1, p.y0, p.f], [x1, p.y0, H], [x0, p.y0, H], [0, 1, 0]);
+        quad(T, [x0, p.y1, p.f], [x1, p.y1, p.f], [x1, p.y1, H], [x0, p.y1, H], [0, -1, 0]);
+      });
+      zip(T, x0, x1, sl(c0.ys, aL, c0.h), sl(c1.ys, aR, c1.h), H, [0, 0, 1]);
+      quad(
+        T,
+        [x0, c0.l, Z],
+        [x1, c1.l, Z],
+        [x1, c1.l, H],
+        [x0, c0.l, H],
+        [c1.l - c0.l, -(x1 - x0), 0],
+      );
+      quad(
+        T,
+        [x0, c0.h, Z],
+        [x1, c1.h, Z],
+        [x1, c1.h, H],
+        [x0, c0.h, H],
+        [-(c1.h - c0.h), x1 - x0, 0],
+      );
+    }
+    wallX(0, cols[0].ys, Z, H, [-1, 0, 0]);
+    wallX(W, cols[cols.length - 1].ys, Z, H, [1, 0, 0]);
+    P.forEach(function (p) {
+      [
+        [p.x0, 1],
+        [p.x1, -1],
+      ].forEach(function (e) {
+        var c = cols[xs.indexOf(e[0])];
+        wallX(e[0], sl(c.ys, p.y0, p.y1), p.f, H, [e[1], 0, 0]);
+      });
+    });
+    return T;
+  }
+  function ear(T, P, n) {
+    var V = P.slice(),
+      g = 0,
+      cr = function (a, b, c) {
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      },
+      sm = function (a, b) {
+        return Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+      };
+    while (V.length > 3 && g++ < 5000) {
+      var m = V.length,
+        f = false;
+      for (var i = 0; i < m && !f; i++) {
+        var a = V[(i + m - 1) % m],
+          b = V[i],
+          c = V[(i + 1) % m];
+        if (cr(a, b, c) <= 1e-9) continue;
+        var ok = true;
+        for (var j = 0; j < m && ok; j++) {
+          var q = V[j];
+          if (sm(q, a) || sm(q, b) || sm(q, c)) continue;
+          if (cr(a, b, q) >= -1e-9 && cr(b, c, q) >= -1e-9 && cr(c, a, q) >= -1e-9) ok = false;
+        }
+        if (ok) {
+          tri(T, a, b, c, n);
+          V.splice(i, 1);
+          f = true;
+        }
+      }
+      if (!f) break;
+    }
+    if (V.length == 3) tri(T, V[0], V[1], V[2], n);
+  }
+  /* 5x7 bitmap font for the base mark (only the glyphs of "Gridfinikey v1.0"). */
+  var FONT = {
+    G: [' ### ', '#   #', '#    ', '# ###', '#   #', '#   #', ' ### '],
+    r: ['     ', '     ', '# ## ', '##  #', '#    ', '#    ', '#    '],
+    i: ['  #  ', '     ', ' ##  ', '  #  ', '  #  ', '  #  ', ' ### '],
+    d: ['    #', '    #', ' ####', '#   #', '#   #', '#   #', ' ####'],
+    f: ['  ## ', ' #  #', ' #   ', '###  ', ' #   ', ' #   ', ' #   '],
+    n: ['     ', '     ', '# ## ', '##  #', '#   #', '#   #', '#   #'],
+    k: ['#    ', '#    ', '#  # ', '# #  ', '##   ', '# #  ', '#  # '],
+    e: ['     ', '     ', ' ### ', '#   #', '#####', '#    ', ' ### '],
+    y: ['     ', '     ', '#   #', '#   #', ' ####', '    #', ' ### '],
+    v: ['     ', '     ', '#   #', '#   #', '#   #', ' # # ', '  #  '],
+    1: ['  #  ', ' ##  ', '  #  ', '  #  ', '  #  ', '  #  ', ' ### '],
+    '.': ['     ', '     ', '     ', '     ', '     ', ' ##  ', ' ##  '],
+    0: [' ### ', '#   #', '#  ##', '# # #', '##  #', '#   #', ' ### '],
+  };
+  function box(T, x0, x1, y0, y1, z0, z1) {
+    var v = [
+      [x0, y0, z0],
+      [x1, y0, z0],
+      [x1, y1, z0],
+      [x0, y1, z0],
+      [x0, y0, z1],
+      [x1, y0, z1],
+      [x1, y1, z1],
+      [x0, y1, z1],
+    ];
+    quad(T, v[0], v[3], v[2], v[1], [0, 0, -1]);
+    quad(T, v[4], v[5], v[6], v[7], [0, 0, 1]);
+    quad(T, v[0], v[1], v[5], v[4], [0, -1, 0]);
+    quad(T, v[2], v[3], v[7], v[6], [0, 1, 0]);
+    quad(T, v[1], v[2], v[6], v[5], [1, 0, 0]);
+    quad(T, v[3], v[0], v[4], v[7], [-1, 0, 0]);
+  }
+  /* Engraved letters (0.4 mm deep, pixel 0.4 mm). The recess floor sits at z = 0.4; the bottom layer of each window is
+     rebuilt from filler boxes (z 0..0.5) that leave the letter pixels open, so the foot bottom stays flat at z = 0.
+     Mirrored in x (reads correctly when the bin is flipped front-to-back). One closed shell per box. */
+  function textShells(ex, cx, cy) {
+    var p = 0.4,
+      runs = [],
+      ys = [r4(cy - 9), r4(cy - 2)];
+    var wins = [[cx - 14.2, cx + 14.2]];
+    [
+      ['Gridfinikey', -13.0, cy - 2.4],
+      ['v1.0', -13.0, cy - 5.8],
+    ].forEach(function (b) {
+      for (var g = 0; g < b[0].length; g++)
+        for (var r = 0; r < 7; r++) {
+          var row = FONT[b[0][g]][r],
+            c = 0;
+          while (c < 5) {
+            if (row[c] != '#') {
+              c++;
+              continue;
+            }
+            var e = c;
+            while (e < 5 && row[e] == '#') e++;
+            var u0 = b[1] + g * 2.4 + c * p,
+              u1 = b[1] + g * 2.4 + e * p;
+            var y0 = r4(b[2] - (r + 1) * p),
+              y1 = r4(b[2] - r * p);
+            runs.push([cx - u1, cx - u0, y0, y1]);
+            ys.push(y0, y1);
+            c = e;
+          }
+        }
+    });
+    ys = ys
+      .filter(function (v, i, s) {
+        return s.indexOf(v) == i;
+      })
+      .sort(function (a, b) {
+        return a - b;
+      });
+    for (var i = 0; i < ys.length - 1; i++) {
+      var ya = ys[i],
+        yb = ys[i + 1];
+      var iv = runs
+        .filter(function (r) {
+          return r[2] <= ya + 1e-6 && r[3] >= yb - 1e-6;
+        })
+        .sort(function (a, b) {
+          return a[0] - b[0];
+        });
+      wins.forEach(function (w) {
+        var cur = w[0];
+        function fill(a, b) {
+          var T2 = [];
+          box(T2, a, b, ya, yb, 0, 0.5);
+          ex.push(T2);
+        }
+        iv.forEach(function (r) {
+          var a = Math.max(r[0], w[0]),
+            z = Math.min(r[1], w[1]);
+          if (z <= a) return;
+          if (a > cur + 1e-6) fill(cur, a);
+          cur = Math.max(cur, z);
+        });
+        if (cur < w[1] - 1e-6) fill(cur, w[1]);
+      });
+    }
+  }
+  /* One foot. mag: magnet holes. ex: array to receive the base-mark shells (null = no mark). With a mark, one 0.4 mm
+     recess window (continuous across x = cx) is cut into the lower half of the foot bottom: in the two lower
+     quadrants of the cap it is a notch of the polygon, so no ridge is left. */
+  function foot(cx, cy, mag, ex) {
+    var T = [],
+      rg = [
+        [35.6, 0.8, 0],
+        [37.2, 1.6, 0.8],
+        [37.2, 1.6, 2.6],
+        [41.5, 3.75, 4.75],
+        [41, 3.5, 5],
+      ],
+      NA = 4;
+    var rs = rg.map(function (g) {
+      var s = g[0],
+        r = g[1],
+        pts = [],
+        md = [
+          [0, s / 2],
+          [-s / 2, 0],
+          [0, -s / 2],
+          [s / 2, 0],
+        ];
+      for (var c = 0; c < 4; c++) {
+        var sx = [1, -1, -1, 1][c],
+          sy = [1, 1, -1, -1][c];
+        for (var k = 0; k <= NA; k++) {
+          var a = (c * Math.PI) / 2 + ((Math.PI / 2) * k) / NA;
+          pts.push([
+            cx + sx * (s / 2 - r) + r * Math.cos(a),
+            cy + sy * (s / 2 - r) + r * Math.sin(a),
+            g[2],
+          ]);
+        }
+        pts.push([cx + md[c][0], cy + md[c][1], g[2]]);
+      }
+      return pts;
+    });
+    var n = rs[0].length,
+      i,
+      k;
+    for (k = 0; k < 4; k++)
+      for (i = 0; i < n; i++) {
+        var a = rs[k][i],
+          b = rs[k][(i + 1) % n],
+          c = rs[k + 1][(i + 1) % n],
+          d = rs[k + 1][i];
+        var m = [(a[0] + c[0]) / 2 - cx, (a[1] + c[1]) / 2 - cy, 0];
+        tri(T, a, b, c, m);
+        tri(T, a, c, d, m);
+      }
+    for (i = 0; i < n; i++) tri(T, [cx, cy, 5], rs[4][i], rs[4][(i + 1) % n], [0, 0, 1]);
+    if (!mag && !ex) {
+      for (i = 0; i < n; i++) tri(T, [cx, cy, 0], rs[0][i], rs[0][(i + 1) % n], [0, 0, -1]);
+      return T;
+    }
+    var NH = 16,
+      HR = 3.25,
+      HD = 2.4,
+      RD = 0.4,
+      C = [cx, cy, 0];
+    var wx0 = cx - 14.2,
+      wx1 = cx + 14.2,
+      wy0 = cy - 9,
+      wy1 = cy - 2;
+    if (ex) {
+      var Wp = [
+          [wx0, wy0],
+          [cx, wy0],
+          [wx1, wy0],
+          [wx1, wy1],
+          [cx, wy1],
+          [wx0, wy1],
+        ],
+        wc = [cx, (wy0 + wy1) / 2];
+      Wp.forEach(function (a, i) {
+        var b = Wp[(i + 1) % 6];
+        quad(
+          T,
+          [a[0], a[1], 0],
+          [b[0], b[1], 0],
+          [b[0], b[1], RD],
+          [a[0], a[1], RD],
+          [wc[0] - (a[0] + b[0]) / 2, wc[1] - (a[1] + b[1]) / 2, 0],
+        );
+      });
+      quad(T, [wx0, wy0, RD], [cx, wy0, RD], [cx, wy1, RD], [wx0, wy1, RD], [0, 0, -1]);
+      quad(T, [cx, wy0, RD], [wx1, wy0, RD], [wx1, wy1, RD], [cx, wy1, RD], [0, 0, -1]);
+    }
+    for (var q = 0; q < 4; q++) {
+      var sx = [1, -1, -1, 1][q],
+        sy = [1, 1, -1, -1][q],
+        P = [C, rs[0][q ? 6 * q - 1 : 23]],
+        ins = [];
+      for (k = 0; k < 5; k++) P.push(rs[0][6 * q + k]);
+      P.push(rs[0][6 * q + 5]); /* P: C, mid_s, 5 arc points, mid_e -> indices 0..7 */
+      if (mag) {
+        var hx = cx + 13 * sx,
+          hy = cy + 13 * sy,
+          hb = [],
+          ht = [];
+        for (k = 0; k < NH; k++) {
+          var a2 = (2 * Math.PI * k) / NH;
+          hb.push([hx + HR * Math.cos(a2), hy + HR * Math.sin(a2), 0]);
+          ht.push([hx + HR * Math.cos(a2), hy + HR * Math.sin(a2), HD]);
+        }
+        for (k = 0; k < NH; k++) {
+          var k2 = (k + 1) % NH;
+          quad(T, hb[k], hb[k2], ht[k2], ht[k], [
+            hx - (hb[k][0] + hb[k2][0]) / 2,
+            hy - (hb[k][1] + hb[k2][1]) / 2,
+            0,
+          ]);
+          tri(T, [hx, hy, HD], ht[k], ht[k2], [0, 0, -1]);
+        }
+        /* bridge toward the centre for the upper quadrants; for the lower ones (recess in the way) to the bottom edge */
+        var kt =
+            q < 2
+              ? Math.round(
+                  (((Math.atan2(-sy, -sx) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * NH,
+                ) % NH
+              : 12,
+          path = [];
+        for (k = 0; k <= NH; k++) path.push(hb[(((kt - k) % NH) + NH) % NH]);
+        ins.push([q < 2 ? 0 : q == 2 ? 6 : 2, path]);
+      }
+      ins.sort(function (u, v) {
+        return v[0] - u[0];
+      });
+      ins.forEach(function (e) {
+        P.splice.apply(P, [e[0] + 1, 0].concat(e[1], [P[e[0]]]));
+      });
+      if (ex && q == 2) P.push([cx, wy0, 0], [wx0, wy0, 0], [wx0, wy1, 0], [cx, wy1, 0]);
+      if (ex && q == 3) P.splice(1, 0, [cx, wy1, 0], [wx1, wy1, 0], [wx1, wy0, 0], [cx, wy0, 0]);
+      ear(T, P, [0, 0, -1]);
+    }
+    if (ex) textShells(ex, cx, cy);
+    return T;
+  }
+  function post(cx, cy, f, S) {
+    var T = [],
+      l = S.al / 2,
+      h = S.aw / 2,
+      zb = f - 0.4,
+      zt = f + S.ph,
+      v = [
+        [l, -h],
+        [l, h],
+        [h, h],
+        [h, l],
+        [-h, l],
+        [-h, h],
+        [-l, h],
+        [-l, -h],
+        [-h, -h],
+        [-h, -l],
+        [h, -l],
+        [h, -h],
+      ].map(function (p) {
+        return [cx + p[0], cy + p[1]];
+      });
+    v.forEach(function (p, i) {
+      var q = v[(i + 1) % 12];
+      quad(
+        T,
+        [p[0], p[1], zb],
+        [q[0], q[1], zb],
+        [q[0], q[1], zt],
+        [p[0], p[1], zt],
+        [q[1] - p[1], -(q[0] - p[0]), 0],
+      );
+      tri(T, [cx, cy, zb], [p[0], p[1], zb], [q[0], q[1], zb], [0, 0, -1]);
+      tri(T, [cx, cy, zt], [p[0], p[1], zt], [q[0], q[1], zt], [0, 0, 1]);
+    });
+    return T;
+  }
+  function wallEff(S) {
+    return S.wall;
+  }
+  /* Rounded-rect outline inset by d (corner radius 3.75 - d, as in the Gridfinity spec), same vertex count for every d. */
+  function rpoly(d, W, D, z, N) {
+    N = N || 6;
+    var r = Math.max(3.75 - d, 0.4),
+      p = [];
+    for (var c = 0; c < 4; c++) {
+      var sx = [1, -1, -1, 1][c],
+        sy = [1, 1, -1, -1][c];
+      for (var k = 0; k <= N; k++) {
+        var a = (c * Math.PI) / 2 + ((Math.PI / 2) * k) / N;
+        p.push([
+          W / 2 + sx * (W / 2 - d - r) + r * Math.cos(a),
+          D / 2 + sy * (D / 2 - d - r) + r * Math.sin(a),
+          z,
+        ]);
+      }
+    }
+    return p;
+  }
+  /* Closed wall ring. Outer outline fixed; inner outline offset follows prof = [[z, offset], ...] (ascending z). */
+  function wring(T, W, D, prof) {
+    var O = prof.map(function (p) {
+        return rpoly(0, W, D, p[0]);
+      }),
+      I = prof.map(function (p) {
+        return rpoly(p[1], W, D, p[0]);
+      });
+    var n = O[0].length,
+      k = prof.length - 1;
+    for (var i = 0; i < n; i++) {
+      var j = (i + 1) % n,
+        m = [(O[0][i][0] + O[0][j][0]) / 2 - W / 2, (O[0][i][1] + O[0][j][1]) / 2 - D / 2, 0];
+      quad(T, O[0][i], O[0][j], O[k][j], O[k][i], m);
+      quad(T, I[0][i], I[0][j], O[0][j], O[0][i], [0, 0, -1]);
+      quad(T, O[k][i], O[k][j], I[k][j], I[k][i], [0, 0, 1]);
+      for (var s = 0; s < k; s++)
+        quad(T, I[s][i], I[s][j], I[s + 1][j], I[s + 1][i], [-m[0], -m[1], 0]);
+    }
+  }
+  function lipW(S) {
+    return Math.min(0.8, S.wall - 0.8);
+  }
+  /* Acrylic lid plate alone (for ordering): rounded rectangle following the bin outline, inset by outer lip + clearance. */
+  function plateMesh(S) {
+    var W = bin(S.nx),
+      D = bin(S.ny),
+      d = lipW(S) + S.pc,
+      t = S.pt,
+      T = [];
+    var A = rpoly(d, W, D, 0, 12).map(function (p) {
+      return [p[0] - d, p[1] - d, 0];
+    });
+    var B = A.map(function (p) {
+        return [p[0], p[1], t];
+      }),
+      n = A.length;
+    var c0 = [(W - 2 * d) / 2, (D - 2 * d) / 2, 0],
+      c1 = [c0[0], c0[1], t];
+    for (var i = 0; i < n; i++) {
+      var j = (i + 1) % n;
+      quad(T, A[i], A[j], B[j], B[i], [
+        (A[i][0] + A[j][0]) / 2 - c0[0],
+        (A[i][1] + A[j][1]) / 2 - c0[1],
+        0,
+      ]);
+      tri(T, c0, A[i], A[j], [0, 0, -1]);
+      tri(T, c1, B[i], B[j], [0, 0, 1]);
+    }
+    return {
+      shells: [T],
+      x: W - 2 * d,
+      y: D - 2 * d,
+      t: t,
+      r: Math.max(3.75 - d, 0.4),
+      tris: T.length,
+    };
+  }
+  function build(items, S) {
+    var W = bin(S.nx),
+      D = bin(S.ny),
+      H = 7 * S.nh,
+      maxd = H - 4.75 - 0.8,
+      lim = false,
+      P = [],
+      posts = [],
+      sh = [];
+    items.forEach(function (it) {
+      var r = rect(it, S),
+        d = size(it, S).d;
+      if (d > maxd) {
+        d = maxd;
+        lim = true;
+      }
+      if (d > 1e-6)
+        P.push({ x0: r4(r.x0), x1: r4(r.x1), y0: r4(r.y0), y1: r4(r.y1), f: r4(H - d) });
+      if (it.t == 'm') posts.push(post(it.x, it.y, H - Math.max(d, 0), S));
+    });
+    sh.push(body(P, W, D, H));
+    for (var i = 0; i < S.nx; i++)
+      for (var j = 0; j < S.ny; j++) {
+        var ex = i == 0 && j == 0 && S.sig !== false ? [] : null;
+        sh.push(
+          foot(
+            W / 2 + (i - (S.nx - 1) / 2) * 42,
+            D / 2 + (j - (S.ny - 1) / 2) * 42,
+            S.mag !== false,
+            ex,
+          ),
+        );
+        if (ex)
+          ex.forEach(function (t) {
+            sh.push(t);
+          });
+      }
+    posts.forEach(function (p) {
+      sh.push(p);
+    });
+    var top = H,
+      plate = null;
+    if (S.lid == 'acrylic') {
+      /* Drop-in lid: walls rise to zt; the top has a rebate (ledge + thin outer lip) the plate sits in, standing 1 mm proud. */
+      var lw = lipW(S),
+        zt = H + Math.max(S.rh, S.pt + 1.5),
+        zl = zt - Math.max(S.pt - 1, 0.6);
+      var L1 = [],
+        L2 = [];
+      wring(L1, W, D, [
+        [H - 0.3, S.wall],
+        [zl, S.wall],
+      ]);
+      wring(L2, W, D, [
+        [zl - 0.2, lw],
+        [zt, lw],
+      ]);
+      sh.push(L1, L2);
+      top = zt;
+      plate = plateMesh(S);
+    } else if (S.lid == 'bin') {
+      /* Gridfinity stacking lip (0.7 / 1.8 / 1.9 = 4.4 mm) on top of walls whose top is a multiple of 7 mm. */
+      var zw = 7 * Math.ceil((H + S.rh) / 7),
+        p1 = Math.max(2.4 - S.wall, 0.05),
+        L3 = [];
+      wring(L3, W, D, [
+        [H - 0.3, S.wall],
+        [zw, S.wall],
+        [zw + p1, 2.4],
+        [zw + 2.5, 2.4],
+        [zw + 4.4, 0.5],
+      ]);
+      sh.push(L3);
+      top = zw + 4.4;
+    }
+    var n = 0;
+    sh.forEach(function (s) {
+      n += s.length;
+    });
+    return {
+      shells: sh,
+      W: W,
+      D: D,
+      H: H,
+      limited: lim,
+      maxd: maxd,
+      tris: n,
+      top: top,
+      plate: plate,
+    };
+  }
+  function stl(sh) {
+    var n = 0;
+    sh.forEach(function (s) {
+      n += s.length;
+    });
+    var b = new ArrayBuffer(84 + 50 * n),
+      v = new DataView(b),
+      o = 84,
+      h = 'Gridfinikey STL',
+      i;
+    for (i = 0; i < h.length; i++) v.setUint8(i, h.charCodeAt(i));
+    v.setUint32(80, n, true);
+    sh.forEach(function (s) {
+      s.forEach(function (t) {
+        var u = sub(t[1], t[0]),
+          w = sub(t[2], t[0]),
+          nn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]],
+          l = Math.hypot(nn[0], nn[1], nn[2]) || 1;
+        for (i = 0; i < 3; i++) v.setFloat32(o + 4 * i, nn[i] / l, true);
+        for (var k = 0; k < 3; k++)
+          for (i = 0; i < 3; i++) v.setFloat32(o + 12 + 12 * k + 4 * i, t[k][i], true);
+        o += 50;
+      });
+    });
+    return b;
+  }
+  return {
+    KEYS: KEYS,
+    bin: bin,
+    size: size,
+    rect: rect,
+    sepr: sepr,
+    inside: inside,
+    valid: valid,
+    build: build,
+    stl: stl,
+    wall: wallEff,
+    plate: plateMesh,
+  };
+})();
+if (typeof module != 'undefined') module.exports = GK;
+</script>
+<script>window.GK_LOCALES={"en":{"tag":"Gridfinity bins for keycaps","bin":"Bin","w":"Width (X)","d":"Depth (Y)","h":"Height","add":"Add a slot","sel":"Selection","set":"Settings","selEmpty":"Click a slot to select it. Shift+click or drag a box over empty space to pick several.","kd":"Keycap depth","clr":"Total clearance","wall":"Outer wall","div":"Divider between slots","aw":"Post arm width","al":"Post arm length","ph":"Post height","top":"Top view","v3":"3D preview","snap":"Snap","auto":"Auto-arrange","clear":"Clear all","exp":"Export STL","ready":"Ready to print","conf.one":"{n} conflicting slot","conf.other":"{n} conflicting slots","confh":"Red slots are too close to a wall or each other.","fix":"Fix the conflicting slots before exporting","kc.one":"{n} keycap","kc.other":"{n} keycaps","mx.one":"{n} MX post","mx.other":"{n} MX posts","lb.one":"{n} label","lb.other":"{n} labels","tris":"{n} triangles","base":"Gridfinity base 4.75 mm","reset":"Reset view","rot":"Rotate","dup":"Duplicate","del":"Delete","noroom":"No room left for {n}: make the bin bigger.","lim":"Depth limited to {n} mm: increase the height","plate":"Printed plate","t12":"12 mm tape","t9":"9 mm tape","custom":"Custom","mx":"Cherry MX post (artisan)","key":"Keycap","rec":"Recess under keycap","size":"Keycap size","fit":"Fit clearance","thk":"Depth / thickness","nothree":"3D preview unavailable (three.js did not load). STL export still works.","nogl":"3D preview unavailable: WebGL is turned off in this browser.","hint":"Arrows move 0.5 mm (Shift 5) · R rotate · D duplicate · Del delete","exs":"Example layout","recn":"Recess {w} × {h} × {d} mm","pn":"Print a {w} × {h} × {d} mm plate: it sits flush with the top.","mxn":"The keycap plugs onto a cross, {h} mm tall. Set recess to 0 for a post standing on top.","pw":"Plate width","ph2":"Plate height","mag":"Magnet holes (Ø6.5 × 2.4 mm)","align":"Align","aL":"Align left","aCH":"Center horizontally","aR":"Align right","aT":"Align top","aCV":"Center vertically","aB":"Align bottom","row":"Butt together in a row","col":"Butt together in a column","dh":"Distribute horizontally","dv":"Distribute vertically","cgh":"Center group horizontally","cgv":"Center group vertically","nsel":"{n} slots selected","about":"About Gridfinikey","close":"Close","abody":"<p>Design Gridfinity bins for keycaps, preview them in 3D and export a printable STL.<\/p><h3>How it works<\/h3><ol><li>Pick the bin size and height.<\/li><li>Add slots and place them, with snapping.<\/li><li>Export the STL and print it without supports.<\/li><\/ol><h3>Printing tips<\/h3><ul><li>Glue 6 × 2 mm magnets into the feet.<\/li><li>MX post too tight: lower the arm width by 0.05 mm. Too loose: raise it.<\/li><li>Print label plates at the displayed size: the clearance is already in the recess.<\/li><\/ul><h3>Your data<\/h3><p>Everything runs in your browser. Nothing is sent anywhere; the layout is only stored on this device.<\/p><h3>Thanks<\/h3><p>Gridfinity is an open system created by Zack Freedman. Inspired by <a href=\"https://gridfinitygenerator.com\" target=\"_blank\" rel=\"noopener\">gridfinitygenerator.com<\/a> and <a href=\"https://label.alch.shop\" target=\"_blank\" rel=\"noopener\">label.alch.shop<\/a>.<\/p>","rpt":"Plate thickness","rpc":"Plate clearance per side","rrh":"Raised walls: clearance above surface","pinfo":"Acrylic plate to cut: {x} × {y} × {t} mm, corner radius {r} mm · total height {h} mm","expPlate":"Export lid plate STL (for ordering)","lid":"Lid","lidN":"No lid","lidA":"Acrylic plate (drops in)","lidB":"Gridfinity bin (stackable)","lipinfo":"Gridfinity stacking lip · total height {h} mm","sig":"Engrave “Gridfinikey v1.0” under the base (front-left foot)"},"fr":{"tag":"Bacs Gridfinity pour keycaps","bin":"Bac","w":"Largeur (X)","d":"Profondeur (Y)","h":"Hauteur","add":"Ajouter un emplacement","sel":"Sélection","set":"Réglages","selEmpty":"Cliquez sur un emplacement pour le sélectionner. Maj+clic ou glissez un cadre sur une zone vide pour en choisir plusieurs.","kd":"Profondeur keycap","clr":"Jeu total","wall":"Paroi extérieure","div":"Cloison entre emplacements","aw":"Largeur des bras du plot","al":"Longueur des bras du plot","ph":"Hauteur du plot","top":"Vue de dessus","v3":"Aperçu 3D","snap":"Aimant","auto":"Ranger auto","clear":"Tout effacer","exp":"Exporter en STL","ready":"Prêt à imprimer","conf.one":"{n} emplacement en conflit","conf.other":"{n} emplacements en conflit","confh":"Les emplacements rouges sont trop près d’une paroi ou entre eux.","fix":"Corrigez les emplacements en conflit avant d’exporter","kc.one":"{n} keycap","kc.other":"{n} keycaps","mx.one":"{n} plot MX","mx.other":"{n} plots MX","lb.one":"{n} étiquette","lb.other":"{n} étiquettes","tris":"{n} triangles","base":"Base Gridfinity 4,75 mm","reset":"Recentrer","rot":"Pivoter","dup":"Dupliquer","del":"Supprimer","noroom":"Plus de place pour {n} : agrandissez le bac.","lim":"Profondeur limitée à {n} mm : augmentez la hauteur","plate":"Plaque imprimée","t12":"Ruban 12 mm","t9":"Ruban 9 mm","custom":"Sur mesure","mx":"Plot Cherry MX (artisan)","key":"Keycap","rec":"Évidement sous la keycap","size":"Taille de keycap","fit":"Jeu d’ajustement","thk":"Profondeur / épaisseur","nothree":"Aperçu 3D indisponible (three.js non chargé). L’export STL fonctionne toujours.","nogl":"Aperçu 3D indisponible : WebGL est désactivé dans ce navigateur.","hint":"Flèches : 0,5 mm (Maj 5) · R pivoter · D dupliquer · Suppr effacer","exs":"Disposition d’exemple","recn":"Évidement {w} × {h} × {d} mm","pn":"Imprimez une plaque de {w} × {h} × {d} mm : elle affleure le dessus.","mxn":"La keycap s’enfiche sur une croix de {h} mm de haut. Évidement 0 = plot posé sur le dessus.","pw":"Largeur plaque","ph2":"Hauteur plaque","mag":"Trous d’aimants (Ø6,5 × 2,4 mm)","align":"Aligner","aL":"Aligner à gauche","aCH":"Centrer horizontalement","aR":"Aligner à droite","aT":"Aligner en haut","aCV":"Centrer verticalement","aB":"Aligner en bas","row":"Coller en ligne","col":"Coller en colonne","dh":"Répartir horizontalement","dv":"Répartir verticalement","cgh":"Centrer le groupe (horiz.)","cgv":"Centrer le groupe (vert.)","nsel":"{n} emplacements sélectionnés","about":"À propos de Gridfinikey","close":"Fermer","abody":"<p>Concevez des bacs Gridfinity pour keycaps, visualisez-les en 3D et exportez un STL imprimable.<\/p><h3>Comment ça marche<\/h3><ol><li>Choisissez la taille et la hauteur du bac.<\/li><li>Ajoutez des emplacements et placez-les, avec l’aimant.<\/li><li>Exportez le STL et imprimez sans supports.<\/li><\/ol><h3>Conseils d’impression<\/h3><ul><li>Collez des aimants 6 × 2 mm dans les pieds.<\/li><li>Plot MX trop serré : réduisez la largeur des bras de 0,05 mm. Trop lâche : augmentez-la.<\/li><li>Imprimez les plaques d’étiquette à la taille affichée : le jeu est déjà dans l’évidement.<\/li><\/ul><h3>Vos données<\/h3><p>Tout s’exécute dans votre navigateur. Rien n’est envoyé ; la disposition est stockée uniquement sur cet appareil.<\/p><h3>Remerciements<\/h3><p>Gridfinity est un système ouvert créé par Zack Freedman. Inspiré de <a href=\"https://gridfinitygenerator.com\" target=\"_blank\" rel=\"noopener\">gridfinitygenerator.com<\/a> et <a href=\"https://label.alch.shop\" target=\"_blank\" rel=\"noopener\">label.alch.shop<\/a>.<\/p>","rpt":"Épaisseur de la plaque","rpc":"Jeu de la plaque par côté","rrh":"Murs rehaussés : hauteur libre au-dessus de la surface","pinfo":"Plaque acrylique à découper : {x} × {y} × {t} mm, angles arrondis R{r} mm · hauteur totale {h} mm","expPlate":"Exporter la plaque en STL (pour commande)","lid":"Couvercle","lidN":"Sans couvercle","lidA":"Plaque acrylique (se pose)","lidB":"Bin Gridfinity (empilable)","lipinfo":"Lip d’empilement Gridfinity · hauteur totale {h} mm","sig":"Graver « Gridfinikey v1.0 » sous la base (pied avant-gauche)"}};</script>
+<script id="app">
+/* Gridfinikey UI: state, 2D editor (canvas), selection/alignment tools, 3D preview (three.js), i18n, STL download.
+ * Needs core.js (GK) loaded first. Translations live in locales/*.json. */
+(function () {
+  var L = {},
+    LANGS = ['en', 'fr'];
+  function loadLang(l, cb) {
+    if (L[l]) return cb();
+    var g = window.GK_LOCALES;
+    if (g && g[l]) {
+      L[l] = g[l];
+      return cb();
+    }
+    fetch('locales/' + l + '.json')
+      .then(function (r) {
+        if (!r.ok) throw 0;
+        return r.json();
+      })
+      .then(function (j) {
+        L[l] = j;
+        cb();
+      })
+      .catch(function () {
+        if (l != 'en') toast('Language file not found');
+        cb();
+      });
+  }
+  var PRE = {
+    plate: { n: 'PLATE', w: 36, h: 12, d: 1.5, fit: 0.4 },
+    t12: { n: 'TAPE 12', w: 36, h: 12, d: 0.4, fit: 0.5 },
+    t9: { n: 'TAPE 9', w: 30, h: 9, d: 0.4, fit: 0.5 },
+    custom: { n: 'LABEL', w: 36, h: 12, d: 1, fit: 0.5 },
+  };
+  var S0 = {
+      nx: 3,
+      ny: 2,
+      nh: 1.5,
+      kd: 4.5,
+      clr: 0.5,
+      wall: 2,
+      div: 1.6,
+      aw: 1.17,
+      al: 4,
+      ph: 3.8,
+      lid: 'none',
+      rh: 20,
+      pt: 3,
+      pc: 0.2,
+    },
+    S = JSON.parse(JSON.stringify(S0)),
+    items = [],
+    sels = [],
+    snap = true,
+    touched = false,
+    lang = 'en';
+  function $(i) {
+    return document.getElementById(i);
+  }
+  function sg(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }
+  function ss(k, v) {
+    try {
+      localStorage.setItem(k, v);
+    } catch (e) {}
+  }
+  function t(k, v) {
+    var s = (L[lang] && L[lang][k]) || (L.en && L.en[k]) || k;
+    if (v) for (var n in v) s = s.replace('{' + n + '}', v[n]);
+    return s;
+  }
+  function tn(k, n) {
+    return t(k + '.' + new Intl.PluralRules(lang).select(n), { n: n });
+  }
+  function fm(v) {
+    return (+(+v).toFixed(2)).toLocaleString(lang);
+  }
+  function dim() {
+    return { W: GK.bin(S.nx), D: GK.bin(S.ny), H: 7 * S.nh };
+  }
+  function nm(it) {
+    return it.t == 'l' ? PRE[it.p].n : it.name;
+  }
+  function spot(it, others) {
+    var d = dim();
+    for (var rot = 0; rot < 2; rot++) {
+      it.rot = rot;
+      var z = GK.size(it, S),
+        xs = [GK.wall(S)],
+        ys = [d.D - GK.wall(S) - z.h],
+        v;
+      others.forEach(function (o) {
+        var q = GK.size(o, S);
+        xs.push(o.x + q.w / 2 + S.div, o.x - q.w / 2);
+        ys.push(o.y - q.h / 2 - S.div - z.h, o.y + q.h / 2 - z.h);
+      });
+      for (v = GK.wall(S); v <= d.W; v += 0.5) xs.push(v);
+      for (v = d.D - GK.wall(S) - z.h; v >= 0; v -= 0.5) ys.push(v);
+      xs = xs
+        .map(function (a) {
+          return Math.round(a * 1e4) / 1e4;
+        })
+        .sort(function (a, b) {
+          return a - b;
+        });
+      ys = ys
+        .map(function (a) {
+          return Math.round(a * 1e4) / 1e4;
+        })
+        .sort(function (a, b) {
+          return b - a;
+        });
+      for (var j = 0; j < ys.length; j++)
+        for (var i = 0; i < xs.length; i++) {
+          it.x = xs[i] + z.w / 2;
+          it.y = ys[j] + z.h / 2;
+          var r = GK.rect(it, S);
+          if (
+            GK.inside(r, S, d.W, d.D) &&
+            others.every(function (o) {
+              return GK.sepr(r, GK.rect(o, S), S.div);
+            })
+          )
+            return true;
+        }
+    }
+    return false;
+  }
+  function mk(a) {
+    var p = a.split(':');
+    if (p[0] == 'k') {
+      var k = GK.KEYS.filter(function (x) {
+        return x[0] == +p[1];
+      })[0];
+      return { t: 'k', fw: k[1], name: k[0] + 'u' };
+    }
+    if (p[0] == 'l') {
+      var q = PRE[p[1]];
+      return { t: 'l', p: p[1], w: q.w, h: q.h, d: q.d, fit: q.fit };
+    }
+    return { t: 'm', fw: 18, rec: 1, name: '1u' };
+  }
+  function add(a, quiet) {
+    var it = mk(a);
+    if (spot(it, items)) {
+      items.push(it);
+      sels = [items.length - 1];
+      if (!quiet) changed();
+    } else toast(t('noroom', { n: nm(it) }));
+  }
+  function toast(m) {
+    var e = $('toast');
+    e.textContent = m;
+    e.hidden = false;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () {
+      e.hidden = true;
+    }, 2600);
+  }
+  function sample() {
+    items = [];
+    [
+      'k:2.25',
+      'k:2',
+      'k:1.75',
+      'k:1.5',
+      'k:1.25',
+      'k:1',
+      'k:1',
+      'k:1',
+      'k:2.75',
+      'm:',
+      'm:',
+      'm:',
+      'l:plate',
+      'l:plate',
+    ].forEach(function (a) {
+      add(a, true);
+    });
+    sels = [];
+    touched = false;
+  }
+  function save() {
+    ss('gridfinikey.v1', JSON.stringify({ S: S, items: items, snap: snap, touched: touched }));
+  }
+  function load() {
+    try {
+      var o = JSON.parse(sg('gridfinikey.v1'));
+      if (o && o.items) {
+        S = Object.assign({}, S0, o.S);
+        items = o.items;
+        snap = o.snap !== false;
+        touched = !!o.touched;
+        items.forEach(function (i) {
+          if (i.t == 'l' && !PRE[i.p]) i.p = 'custom';
+        });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  // ---------- 2D editor
+  var cv = $('cv'),
+    cx = cv.getContext('2d'),
+    sc = 1,
+    ox = 0,
+    oy = 18,
+    drag = null;
+  function rr(x, y, w, h, r) {
+    cx.beginPath();
+    cx.moveTo(x + r, y);
+    cx.arcTo(x + w, y, x + w, y + h, r);
+    cx.arcTo(x + w, y + h, x, y + h, r);
+    cx.arcTo(x, y + h, x, y, r);
+    cx.arcTo(x, y, x + w, y, r);
+    cx.closePath();
+  }
+  function draw() {
+    var d = dim(),
+      cs = getComputedStyle(document.documentElement),
+      c = function (n) {
+        return cs.getPropertyValue(n).trim();
+      },
+      pw = cv.parentNode.clientWidth || 600,
+      dpr = window.devicePixelRatio || 1;
+    sc = Math.min((pw - 24) / d.W, 520 / d.D, 6);
+    var h = Math.round(d.D * sc + 36);
+    cv.style.height = h + 'px';
+    cv.width = pw * dpr;
+    cv.height = h * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ox = (pw - d.W * sc) / 2;
+    var X = function (x) {
+        return ox + x * sc;
+      },
+      Y = function (y) {
+        return oy + (d.D - y) * sc;
+      };
+    cx.fillStyle = c('--canvas');
+    cx.fillRect(0, 0, pw, h);
+    rr(ox, oy, d.W * sc, d.D * sc, 3.75 * sc);
+    cx.fillStyle = c('--panel');
+    cx.fill();
+    cx.strokeStyle = c('--ink');
+    cx.lineWidth = 1.5;
+    cx.stroke();
+    cx.setLineDash([4, 4]);
+    cx.strokeStyle = c('--line');
+    cx.lineWidth = 1;
+    var i;
+    for (i = 1; i < S.nx; i++) {
+      cx.beginPath();
+      cx.moveTo(X(42 * i - 0.25), oy);
+      cx.lineTo(X(42 * i - 0.25), oy + d.D * sc);
+      cx.stroke();
+    }
+    for (i = 1; i < S.ny; i++) {
+      cx.beginPath();
+      cx.moveTo(ox, Y(42 * i - 0.25));
+      cx.lineTo(ox + d.W * sc, Y(42 * i - 0.25));
+      cx.stroke();
+    }
+    rr(
+      X(GK.wall(S)),
+      Y(d.D - GK.wall(S)),
+      (d.W - 2 * GK.wall(S)) * sc,
+      (d.D - 2 * GK.wall(S)) * sc,
+      Math.max(0, 3.75 - GK.wall(S)) * sc,
+    );
+    cx.stroke();
+    cx.setLineDash([]);
+    cx.fillStyle = c('--muted');
+    cx.font = '11px "IBM Plex Mono",monospace';
+    cx.textAlign = 'center';
+    cx.fillText(fm(d.W) + ' mm', ox + (d.W * sc) / 2, 12);
+    var ok = GK.valid(items, S);
+    items.forEach(function (it, i) {
+      var r = GK.rect(it, S),
+        bad = !ok[i],
+        col = bad ? '--bad' : it.t == 'k' ? '--accent' : it.t == 'l' ? '--label' : '--stem',
+        wk = bad ? '--bw' : it.t == 'k' ? '--aw' : it.t == 'l' ? '--lw' : '--sw';
+      var x = X(r.x0),
+        y = Y(r.y1),
+        w = (r.x1 - r.x0) * sc,
+        hh = (r.y1 - r.y0) * sc;
+      rr(x, y, w, hh, 1.5 * sc);
+      cx.fillStyle = c(wk);
+      cx.fill();
+      cx.strokeStyle = c(col);
+      cx.lineWidth = sels.indexOf(i) >= 0 ? 3 : 1.5;
+      if (it.t == 'm' && it.rec <= 0) cx.setLineDash([4, 3]);
+      cx.stroke();
+      cx.setLineDash([]);
+      if (it.t == 'k') {
+        rr(x + 2 * sc, y + 2 * sc, w - 4 * sc, hh - 4 * sc, 2 * sc);
+        cx.lineWidth = 1;
+        cx.stroke();
+      }
+      if (it.t == 'm') {
+        var a = S.aw * sc,
+          l = S.al * sc,
+          mx = x + w / 2,
+          my = y + hh / 2;
+        cx.fillStyle = c(col);
+        cx.fillRect(mx - l / 2, my - a / 2, l, a);
+        cx.fillRect(mx - a / 2, my - l / 2, a, l);
+      } else {
+        cx.fillStyle = c(col);
+        cx.font = '500 ' + Math.max(9, Math.min(13, sc * 3)) + 'px "IBM Plex Mono",monospace';
+        cx.textAlign = 'center';
+        cx.textBaseline = 'middle';
+        cx.fillText(nm(it), x + w / 2, y + hh / 2);
+        cx.textBaseline = 'alphabetic';
+      }
+    });
+    if (sels.length > 1) {
+      var b = bb(sels);
+      cx.setLineDash([5, 3]);
+      cx.strokeStyle = c('--accent');
+      cx.lineWidth = 1;
+      cx.strokeRect(X(b.x0), Y(b.y1), (b.x1 - b.x0) * sc, (b.y1 - b.y0) * sc);
+      cx.setLineDash([]);
+    }
+    if (rb) {
+      cx.setLineDash([3, 3]);
+      cx.strokeStyle = c('--ink');
+      cx.lineWidth = 1;
+      cx.strokeRect(
+        X(Math.min(rb.a.x, rb.b.x)),
+        Y(Math.max(rb.a.y, rb.b.y)),
+        Math.abs(rb.a.x - rb.b.x) * sc,
+        Math.abs(rb.a.y - rb.b.y) * sc,
+      );
+      cx.setLineDash([]);
+    }
+    return ok;
+  }
+  function pt(e) {
+    var b = cv.getBoundingClientRect(),
+      d = dim();
+    return { x: (e.clientX - b.left - ox) / sc, y: d.D - (e.clientY - b.top - oy) / sc };
+  }
+  function hit(p) {
+    for (var i = items.length - 1; i >= 0; i--) {
+      var r = GK.rect(items[i], S);
+      if (p.x >= r.x0 && p.x <= r.x1 && p.y >= r.y0 && p.y <= r.y1) return i;
+    }
+    return -1;
+  }
+  function sn(c, sz, wl, wh, nb) {
+    var th = 7 / sc,
+      best = th,
+      dd = 0,
+      lo = c - sz / 2,
+      hi = c + sz / 2;
+    function q(v, e) {
+      var a = Math.abs(v - e);
+      if (a < best) {
+        best = a;
+        dd = e - v;
+      }
+    }
+    q(lo, wl);
+    q(hi, wh);
+    q(c, (wl + wh) / 2);
+    nb.forEach(function (n) {
+      q(lo, n[1] + S.div);
+      q(hi, n[0] - S.div);
+      q(lo, n[0]);
+      q(hi, n[1]);
+    });
+    return c + dd;
+  }
+  var rb = null;
+  function one() {
+    return sels.length == 1 ? sels[0] : -1;
+  }
+  function bb(ix) {
+    var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+    ix.forEach(function (i) {
+      var r = GK.rect(items[i], S);
+      b.x0 = Math.min(b.x0, r.x0);
+      b.y0 = Math.min(b.y0, r.y0);
+      b.x1 = Math.max(b.x1, r.x1);
+      b.y1 = Math.max(b.y1, r.y1);
+    });
+    return b;
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    cv.focus();
+    var p = pt(e),
+      i = hit(p),
+      mod = e.shiftKey || e.ctrlKey || e.metaKey;
+    if (i >= 0) {
+      var k = sels.indexOf(i);
+      if (mod) {
+        if (k >= 0) sels.splice(k, 1);
+        else sels.push(i);
+      } else if (k < 0) sels = [i];
+      if (sels.indexOf(i) >= 0) {
+        drag = {
+          p: p,
+          o: sels.map(function (j) {
+            return { j: j, x: items[j].x, y: items[j].y };
+          }),
+        };
+        cv.setPointerCapture(e.pointerId);
+      }
+    } else {
+      if (!mod) sels = [];
+      rb = { a: p, b: p, base: sels.slice() };
+      cv.setPointerCapture(e.pointerId);
+    }
+    renderSel();
+    draw();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    var p = pt(e);
+    if (rb) {
+      rb.b = p;
+      var x0 = Math.min(rb.a.x, p.x),
+        x1 = Math.max(rb.a.x, p.x),
+        y0 = Math.min(rb.a.y, p.y),
+        y1 = Math.max(rb.a.y, p.y);
+      sels = rb.base.slice();
+      items.forEach(function (it, i) {
+        var r = GK.rect(it, S);
+        if (r.x1 >= x0 && r.x0 <= x1 && r.y1 >= y0 && r.y0 <= y1 && sels.indexOf(i) < 0)
+          sels.push(i);
+      });
+      draw();
+      return;
+    }
+    if (!drag) return;
+    var d = dim(),
+      dx = p.x - drag.p.x,
+      dy = p.y - drag.p.y,
+      b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+    drag.o.forEach(function (o) {
+      var z = GK.size(items[o.j], S);
+      b.x0 = Math.min(b.x0, o.x - z.w / 2);
+      b.x1 = Math.max(b.x1, o.x + z.w / 2);
+      b.y0 = Math.min(b.y0, o.y - z.h / 2);
+      b.y1 = Math.max(b.y1, o.y + z.h / 2);
+    });
+    var gw = b.x1 - b.x0,
+      gh = b.y1 - b.y0,
+      mx = (b.x0 + b.x1) / 2 + dx,
+      my = (b.y0 + b.y1) / 2 + dy;
+    if (snap && !e.altKey) {
+      var o2 = items
+        .filter(function (_, i) {
+          return sels.indexOf(i) < 0;
+        })
+        .map(function (q) {
+          return GK.rect(q, S);
+        });
+      mx = sn(
+        mx,
+        gw,
+        GK.wall(S),
+        d.W - GK.wall(S),
+        o2.map(function (r) {
+          return [r.x0, r.x1];
+        }),
+      );
+      my = sn(
+        my,
+        gh,
+        GK.wall(S),
+        d.D - GK.wall(S),
+        o2.map(function (r) {
+          return [r.y0, r.y1];
+        }),
+      );
+    } else {
+      mx = Math.round(mx * 2) / 2;
+      my = Math.round(my * 2) / 2;
+    }
+    var ddx = mx - (b.x0 + b.x1) / 2,
+      ddy = my - (b.y0 + b.y1) / 2;
+    drag.o.forEach(function (o) {
+      items[o.j].x = o.x + ddx;
+      items[o.j].y = o.y + ddy;
+    });
+    touched = true;
+    upd(true);
+  });
+  cv.addEventListener('pointerup', function () {
+    if (drag || rb) {
+      drag = null;
+      rb = null;
+      renderSel();
+      draw();
+    }
+  });
+  cv.addEventListener('keydown', function (e) {
+    var k = e.key,
+      st = e.shiftKey ? 5 : 0.5,
+      h = true;
+    if ((e.ctrlKey || e.metaKey) && (k == 'a' || k == 'A'))
+      ((h = 2),
+        (sels = items.map(function (_, i) {
+          return i;
+        })));
+    else if (k == 'Escape') ((h = 2), (sels = []));
+    else if (!sels.length) return;
+    else if (k.indexOf('Arrow') == 0) {
+      var dx = k == 'ArrowLeft' ? -st : k == 'ArrowRight' ? st : 0,
+        dy = k == 'ArrowUp' ? st : k == 'ArrowDown' ? -st : 0;
+      sels.forEach(function (i) {
+        items[i].x += dx;
+        items[i].y += dy;
+      });
+    } else if (k == 'r' || k == 'R') act('rot');
+    else if (k == 'd' || k == 'D') act('dup');
+    else if (k == 'Delete' || k == 'Backspace') act('del');
+    else h = false;
+    if (h) {
+      e.preventDefault();
+      if (h === true) touched = true;
+      changed();
+    }
+  });
+  function act(a) {
+    if (!sels.length) return;
+    touched = true;
+    if (a == 'rot')
+      sels.forEach(function (i) {
+        items[i].rot = items[i].rot ? 0 : 1;
+      });
+    else if (a == 'del') {
+      items = items.filter(function (_, i) {
+        return sels.indexOf(i) < 0;
+      });
+      sels = [];
+    } else if (a == 'dup') {
+      var ns = [],
+        miss = 0,
+        n0 = nm(items[sels[0]]);
+      sels.slice().forEach(function (i) {
+        var n = JSON.parse(JSON.stringify(items[i]));
+        if (spot(n, items)) {
+          items.push(n);
+          ns.push(items.length - 1);
+        } else miss++;
+      });
+      if (miss) toast(t('noroom', { n: n0 }));
+      if (ns.length) sels = ns;
+    }
+    changed();
+  }
+  function tool(a) {
+    var ix = sels.slice(),
+      d = dim();
+    if (!ix.length) return;
+    touched = true;
+    var R =
+      ix.length > 1
+        ? bb(ix)
+        : { x0: GK.wall(S), x1: d.W - GK.wall(S), y0: GK.wall(S), y1: d.D - GK.wall(S) };
+    if (a.charAt(0) == 'a')
+      ix.forEach(function (i) {
+        var it = items[i],
+          r = GK.rect(it, S);
+        if (a == 'aL') it.x += R.x0 - r.x0;
+        else if (a == 'aR') it.x += R.x1 - r.x1;
+        else if (a == 'aCH') it.x += (R.x0 + R.x1) / 2 - (r.x0 + r.x1) / 2;
+        else if (a == 'aT') it.y += R.y1 - r.y1;
+        else if (a == 'aB') it.y += R.y0 - r.y0;
+        else if (a == 'aCV') it.y += (R.y0 + R.y1) / 2 - (r.y0 + r.y1) / 2;
+      });
+    else if (a == 'row' || a == 'dh') {
+      var o = ix.sort(function (p, q) {
+          return items[p].x - items[q].x;
+        }),
+        r0 = GK.rect(items[o[0]], S),
+        x = r0.x1,
+        gap = S.div;
+      if (a == 'dh') {
+        var rl = GK.rect(items[o[o.length - 1]], S),
+          sw = 0;
+        o.forEach(function (i) {
+          var r = GK.rect(items[i], S);
+          sw += r.x1 - r.x0;
+        });
+        gap = (rl.x1 - r0.x0 - sw) / (o.length - 1);
+      }
+      o.slice(1).forEach(function (i) {
+        var it = items[i],
+          r = GK.rect(it, S);
+        it.x += x + gap - r.x0;
+        x += gap + (r.x1 - r.x0);
+      });
+    } else if (a == 'col' || a == 'dv') {
+      var o3 = ix.sort(function (p, q) {
+          return items[q].y - items[p].y;
+        }),
+        s0 = GK.rect(items[o3[0]], S),
+        y = s0.y0,
+        g2 = S.div;
+      if (a == 'dv') {
+        var sl2 = GK.rect(items[o3[o3.length - 1]], S),
+          sh = 0;
+        o3.forEach(function (i) {
+          var r = GK.rect(items[i], S);
+          sh += r.y1 - r.y0;
+        });
+        g2 = (s0.y1 - sl2.y0 - sh) / (o3.length - 1);
+      }
+      o3.slice(1).forEach(function (i) {
+        var it = items[i],
+          r = GK.rect(it, S);
+        it.y += y - g2 - r.y1;
+        y -= g2 + (r.y1 - r.y0);
+      });
+    } else if (a == 'cgh') {
+      var b = bb(ix);
+      ix.forEach(function (i) {
+        items[i].x += d.W / 2 - (b.x0 + b.x1) / 2;
+      });
+    } else if (a == 'cgv') {
+      var b2 = bb(ix);
+      ix.forEach(function (i) {
+        items[i].y += d.D / 2 - (b2.y0 + b2.y1) / 2;
+      });
+    }
+    changed();
+  }
+  var AL = [
+    ['aL', 'M2 1v14', 'x="4" y="3" width="10" height="3"', 'x="4" y="9" width="6" height="3"'],
+    ['aCH', 'M8 1v14', 'x="3" y="3" width="10" height="3"', 'x="5" y="9" width="6" height="3"'],
+    ['aR', 'M14 1v14', 'x="2" y="3" width="10" height="3"', 'x="6" y="9" width="6" height="3"'],
+    ['aT', 'M1 2h14', 'x="3" y="4" width="3" height="10"', 'x="9" y="4" width="3" height="6"'],
+    ['aCV', 'M1 8h14', 'x="3" y="3" width="3" height="10"', 'x="9" y="5" width="3" height="6"'],
+    ['aB', 'M1 14h14', 'x="3" y="2" width="3" height="10"', 'x="9" y="6" width="3" height="6"'],
+  ];
+  function tools(multi) {
+    var h =
+      '<h2 style="margin:12px 0 6px">' +
+      t('align') +
+      '</h2><div class="act" style="margin:0">' +
+      AL.map(function (a) {
+        return (
+          '<button data-tool="' +
+          a[0] +
+          '" title="' +
+          t(a[0]) +
+          '" aria-label="' +
+          t(a[0]) +
+          '" style="padding:5px 8px;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16"><path d="' +
+          a[1] +
+          '" stroke="currentColor" stroke-width="1.5" fill="none"/><rect ' +
+          a[2] +
+          ' fill="currentColor"/><rect ' +
+          a[3] +
+          ' fill="currentColor"/></svg></button>'
+        );
+      }).join('') +
+      '</div>';
+    if (multi)
+      h +=
+        '<div class="act">' +
+        ['row', 'col']
+          .concat(sels.length > 2 ? ['dh', 'dv'] : [], ['cgh', 'cgv'])
+          .map(function (k) {
+            return '<button data-tool="' + k + '">' + t(k) + '</button>';
+          })
+          .join('') +
+        '</div>';
+    return h;
+  }
+  function acts() {
+    return (
+      '<div class="act"><button data-act="rot">' +
+      t('rot') +
+      '</button><button data-act="dup">' +
+      t('dup') +
+      '</button><button data-act="del" class="dg">' +
+      t('del') +
+      '</button></div>'
+    );
+  }
+  // ---------- panels
+  function fld(k, lab, v, st) {
+    return (
+      '<label>' +
+      lab +
+      '<input type="number" step="' +
+      (st || 0.1) +
+      '" data-f="' +
+      k +
+      '" value="' +
+      +(+v).toFixed(3) +
+      '"></label>'
+    );
+  }
+  function renderSel() {
+    var el = $('sel');
+    if (!sels.length) {
+      el.innerHTML = '<p class="mut">' + t('selEmpty') + '</p>';
+      return;
+    }
+    if (sels.length > 1) {
+      el.innerHTML =
+        '<p style="margin:0"><b>' +
+        t('nsel', { n: sels.length }) +
+        '</b></p>' +
+        tools(true) +
+        acts();
+      return;
+    }
+    var it = items[sels[0]],
+      z = GK.size(it, S),
+      h =
+        '<p style="margin:0 0 8px"><b>' +
+        nm(it) +
+        '</b> <span class="mono mut">' +
+        fm(z.w) +
+        '×' +
+        fm(z.h) +
+        '</span></p><div class="g2">' +
+        fld('x', 'X', it.x) +
+        fld('y', 'Y', it.y);
+    if (it.t == 'l') {
+      h +=
+        '<label>' +
+        t('lb.other', { n: '' }).trim() +
+        '<select data-p="p">' +
+        Object.keys(PRE)
+          .map(function (k) {
+            return (
+              '<option value="' +
+              k +
+              '"' +
+              (k == it.p ? ' selected' : '') +
+              '>' +
+              t(k) +
+              '</option>'
+            );
+          })
+          .join('') +
+        '</select></label>' +
+        fld('w', t('pw'), it.w) +
+        fld('h', t('ph2'), it.h) +
+        fld('d', t('thk'), it.d) +
+        fld('fit', t('fit'), it.fit);
+    }
+    if (it.t == 'm') {
+      h +=
+        '<label>' +
+        t('size') +
+        '<select data-p="u">' +
+        [
+          [1, 18],
+          [1.25, 22.8],
+          [1.5, 27.5],
+          [1.75, 32.3],
+        ]
+          .map(function (k) {
+            return (
+              '<option value="' +
+              k[1] +
+              '"' +
+              (k[1] == it.fw ? ' selected' : '') +
+              '>' +
+              k[0] +
+              'u</option>'
+            );
+          })
+          .join('') +
+        '</select></label>' +
+        fld('rec', t('rec'), it.rec);
+    }
+    h += '</div>';
+    if (it.t == 'l')
+      h +=
+        '<div class="note">' +
+        t('recn', { w: fm(z.w), h: fm(z.h), d: fm(it.d) }) +
+        (it.p == 'plate' ? '<br>' + t('pn', { w: fm(it.w), h: fm(it.h), d: fm(it.d) }) : '') +
+        '</div>';
+    if (it.t == 'm') h += '<div class="note">' + t('mxn', { h: fm(S.ph) }) + '</div>';
+    h += tools(false) + acts();
+    el.innerHTML = h;
+  }
+  $('sel').addEventListener('input', function (e) {
+    var f = e.target.getAttribute('data-f');
+    if (!f || one() < 0) return;
+    var v = parseFloat(e.target.value);
+    if (!isFinite(v)) return;
+    items[one()][f] = v;
+    touched = true;
+    upd(true);
+  });
+  $('sel').addEventListener('change', function (e) {
+    var p = e.target.getAttribute('data-p');
+    if (!p || one() < 0) return;
+    var it = items[one()];
+    touched = true;
+    if (p == 'p') {
+      var q = PRE[e.target.value];
+      it.p = e.target.value;
+      it.w = q.w;
+      it.h = q.h;
+      it.d = q.d;
+      it.fit = q.fit;
+    } else {
+      it.fw = +e.target.value;
+      it.name =
+        GK.KEYS.filter(function (k) {
+          return k[1] == it.fw;
+        })[0][0] + 'u';
+    }
+    changed();
+  });
+  $('sel').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-act]'),
+      tl = e.target.closest('[data-tool]');
+    if (a) act(a.getAttribute('data-act'));
+    else if (tl) tool(tl.getAttribute('data-tool'));
+  });
+  document.querySelectorAll('[data-s]').forEach(function (i) {
+    i.addEventListener('input', function () {
+      var v = parseFloat(i.value),
+        k = i.getAttribute('data-s');
+      if (!isFinite(v)) return;
+      if (k == 'nx' || k == 'ny') v = Math.max(1, Math.min(7, Math.round(v)));
+      if (k == 'nh') v = Math.max(1, Math.min(8, Math.round(v * 2) / 2));
+      S[k] = v;
+      touched = true;
+      upd(true);
+    });
+  });
+  function sync() {
+    $('mag').checked = S.mag !== false;
+    $('sig').checked = S.sig !== false;
+    $('lid').value = S.lid || 'none';
+    $('lidf').hidden = !S.lid || S.lid == 'none';
+    $('acf').hidden = S.lid != 'acrylic';
+    document.querySelectorAll('[data-s]').forEach(function (i) {
+      i.value = S[i.getAttribute('data-s')];
+    });
+  }
+  function pal() {
+    var h = '';
+    GK.KEYS.forEach(function (k) {
+      h +=
+        '<button data-a="k:' +
+        k[0] +
+        '" title="' +
+        t('key') +
+        ' ' +
+        k[0] +
+        'u (' +
+        fm(k[1]) +
+        ' × 18 mm)">' +
+        k[0] +
+        'u</button>';
+    });
+    $('pk').innerHTML = h;
+    $('pl').innerHTML = Object.keys(PRE)
+      .map(function (k) {
+        return '<button data-a="l:' + k + '">' + t(k) + '</button>';
+      })
+      .join('');
+    $('pm').textContent = '✚ ' + t('mx');
+  }
+  $('add').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-a]');
+    if (a) {
+      touched = true;
+      add(a.getAttribute('data-a'));
+    }
+  });
+  $('lid').addEventListener('change', function (e) {
+    S.lid = e.target.value;
+    touched = true;
+    changed();
+  });
+  $('sig').addEventListener('change', function (e) {
+    S.sig = e.target.checked;
+    touched = true;
+    upd(true);
+  });
+  $('mag').addEventListener('change', function (e) {
+    S.mag = e.target.checked;
+    touched = true;
+    upd(true);
+  });
+  $('snap').addEventListener('change', function (e) {
+    snap = e.target.checked;
+    save();
+  });
+  $('au').onclick = function () {
+    var old = items.slice().sort(function (a, b) {
+      var A = GK.size(a, S),
+        B = GK.size(b, S);
+      return B.w * B.h - A.w * A.h;
+    });
+    items = [];
+    old.forEach(function (it) {
+      it.rot = 0;
+      if (spot(it, items)) items.push(it);
+      else {
+        items.push(it);
+        toast(t('noroom', { n: nm(it) }));
+      }
+    });
+    sels = [];
+    touched = true;
+    changed();
+  };
+  $('cl').onclick = function () {
+    items = [];
+    sels = [];
+    touched = true;
+    changed();
+  };
+  // ---------- status + 3D
+  var ren,
+    scn,
+    cam,
+    ctl,
+    mesh,
+    tm,
+    lastKey = '';
+  function msg(s) {
+    var p = $('ph3');
+    if (p) p.textContent = s;
+  }
+  function status(ok) {
+    var d = dim(),
+      n = ok.filter(function (v) {
+        return !v;
+      }).length,
+      c = { k: 0, m: 0, l: 0 };
+    items.forEach(function (i) {
+      c[i.t]++;
+    });
+    $('cW').textContent = 'W ' + fm(d.W);
+    $('cD').textContent = 'D ' + fm(d.D);
+    $('cH').textContent = 'H ' + fm(d.H);
+    $('bt').textContent = S.nx + '×' + S.ny + '×' + fm(S.nh);
+    $('sc').textContent = [tn('kc', c.k), tn('mx', c.m), tn('lb', c.l)].join(' · ');
+    var p = $('sp');
+    p.textContent = n ? tn('conf', n) : t('ready');
+    p.className = 'pill' + (n ? ' bad' : '');
+    var e = $('se');
+    e.hidden = touched;
+    e.textContent = t('exs');
+    e.className = 'pill';
+    $('ex').disabled = !!n;
+    $('ex').title = n ? t('fix') : '';
+    $('hn').textContent = n ? t('confh') : t('hint');
+  }
+  function init3() {
+    var box = $('v3');
+    if (!window.THREE || !THREE.OrbitControls) {
+      msg(t('nothree'));
+      return;
+    }
+    try {
+      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (e) {
+      ren = null;
+      msg(t('nogl'));
+      return;
+    }
+    scn = new THREE.Scene();
+    cam = new THREE.PerspectiveCamera(35, 1, 1, 3000);
+    cam.up.set(0, 0, 1);
+    scn.add(new THREE.HemisphereLight(0xffffff, 0x667799, 0.75));
+    var a = new THREE.DirectionalLight(0xffffff, 0.8);
+    a.position.set(1, -1, 2);
+    scn.add(a);
+    var b = new THREE.DirectionalLight(0xffffff, 0.4);
+    b.position.set(-1, 1, 0.5);
+    scn.add(b);
+    ctl = new THREE.OrbitControls(cam, ren.domElement);
+    ctl.enableDamping = true;
+    box.appendChild(ren.domElement);
+    var p = $('ph3');
+    if (p && p.parentNode) p.parentNode.removeChild(p);
+    size3();
+    (function loop() {
+      requestAnimationFrame(loop);
+      ctl.update();
+      ren.render(scn, cam);
+    })();
+  }
+  function size3() {
+    if (!ren) return;
+    var b = $('v3');
+    ren.setPixelRatio(window.devicePixelRatio || 1);
+    ren.setSize(b.clientWidth, b.clientHeight);
+    cam.aspect = b.clientWidth / b.clientHeight;
+    cam.updateProjectionMatrix();
+  }
+  function fit() {
+    if (!ren) return;
+    var d = dim(),
+      m = Math.max(d.W, d.D) * 1.4 + d.H;
+    ctl.target.set(d.W / 2, d.D / 2, d.H / 2);
+    cam.position.set(d.W / 2, d.D / 2 - m * 0.8, m * 0.75);
+    ctl.update();
+  }
+  function tok(n) {
+    return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  }
+  function upd3() {
+    clearTimeout(tm);
+    tm = setTimeout(function () {
+      var m = GK.build(items, S);
+      $('s3').textContent = [
+        t('tris', { n: m.tris.toLocaleString(lang) }),
+        t('base'),
+        S.mag !== false ? 'Ø6.5 magnets' : '',
+        'Keycap floor ' + fm(m.H - S.kd) + ' mm',
+        m.plate
+          ? t('pinfo', {
+              x: fm(m.plate.x),
+              y: fm(m.plate.y),
+              t: fm(m.plate.t),
+              r: fm(m.plate.r),
+              h: fm(m.top),
+            })
+          : S.lid == 'bin'
+            ? t('lipinfo', { h: fm(m.top) })
+            : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      var l = $('sl');
+      l.hidden = !m.limited;
+      l.textContent = t('lim', { n: fm(m.maxd) });
+      if (!ren) return;
+      var pos = new Float32Array(m.tris * 9),
+        o = 0;
+      m.shells.forEach(function (s) {
+        s.forEach(function (q) {
+          for (var k = 0; k < 3; k++) {
+            pos[o++] = q[k][0];
+            pos[o++] = q[k][1];
+            pos[o++] = q[k][2];
+          }
+        });
+      });
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      if (mesh) {
+        scn.remove(mesh);
+        mesh.geometry.dispose();
+      } else {
+      }
+      var mat = mesh
+        ? mesh.material
+        : new THREE.MeshStandardMaterial({
+            color: tok('--model'),
+            flatShading: true,
+            side: THREE.DoubleSide,
+            roughness: 0.7,
+            metalness: 0,
+          });
+      mesh = new THREE.Mesh(g, mat);
+      scn.add(mesh);
+      var key = S.nx + '/' + S.ny + '/' + S.nh;
+      if (key != lastKey) {
+        lastKey = key;
+        fit();
+      }
+    }, 90);
+  }
+  function theme() {
+    draw();
+    if (mesh) mesh.material.color.set(tok('--model'));
+  }
+  // ---------- glue
+  function upd(keepSel) {
+    save();
+    var ok = draw();
+    status(ok);
+    upd3();
+    var bt = $('bt');
+    if (!keepSel) renderSel();
+  }
+  function changed() {
+    sync();
+    renderSel();
+    upd();
+  }
+  $('rv').onclick = fit;
+  $('xp').onclick = function () {
+    var p = GK.plate(S),
+      b = new Blob([GK.stl(p.shells)], { type: 'model/stl' }),
+      a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download =
+      'gridfinikey-plate-' + p.x.toFixed(1) + 'x' + p.y.toFixed(1) + 'x' + p.t.toFixed(1) + '.stl';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+    }, 2000);
+  };
+  $('ab').onclick = function () {
+    $('dlg').showModal();
+  };
+  $('dc').onclick = function () {
+    $('dlg').close();
+  };
+  $('dlg').addEventListener('click', function (e) {
+    if (e.target === this) this.close();
+  });
+  $('ex').onclick = function () {
+    var m = GK.build(items, S),
+      b = new Blob([GK.stl(m.shells)], { type: 'model/stl' }),
+      a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'gridfinikey-' + S.nx + 'x' + S.ny + 'x' + S.nh + '.stl';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+    }, 2000);
+  };
+  var i3 = 0;
+  function setLang(l) {
+    loadLang('en', function () {
+      loadLang(l, function () {
+        lang = l;
+        ss('gridfinikey.lang', l);
+        document.documentElement.lang = l;
+        document.querySelectorAll('[data-i18n]').forEach(function (e) {
+          e.textContent = t(e.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (e) {
+          e.innerHTML = t(e.getAttribute('data-i18n-html'));
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (e) {
+          e.setAttribute('aria-label', t(e.getAttribute('data-i18n-aria')));
+        });
+        document.querySelectorAll('[data-l]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-l') == l);
+        });
+        if (!i3) {
+          i3 = 1;
+          init3();
+        }
+        pal();
+        changed();
+      });
+    });
+  }
+  document.querySelectorAll('[data-l]').forEach(function (b) {
+    b.onclick = function () {
+      setLang(b.getAttribute('data-l'));
+    };
+  });
+  window.addEventListener('resize', function () {
+    draw();
+    size3();
+  });
+  if (window.matchMedia)
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+  new MutationObserver(theme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+  if (!load()) sample();
+  $('snap').checked = snap;
+  var sl = sg('gridfinikey.lang');
+  setLang(sl == 'fr' ? 'fr' : 'en');
+})();
+</script></body></html>
