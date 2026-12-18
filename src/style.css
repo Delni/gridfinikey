@@ -1,37 +1,62 @@
 :root {
   --background-color: #e8ebf0;
+  --background-accent: #f7f8fa;
   --accent: #2357d6;
+  --accent-weak: #dbe4fb;
+  --border: 1px solid #cdd3dc;
   --text-color: #161a21;
   --text-muted: #5b6372;
 
   --font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: 14px/1.4 "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background-color: #111419;
+    --background-accent: #191d25;
     --accent: #7097ff;
+    --accent-weak: #1d2949;
+    --border: 1px solid #2b313c;
     --text-color: #e5e8ee;
     --text-muted: #959eae;
+    color-scheme: dark;
   }
 }
 
+html, body {
+  overflow: hidden;
+}
 body {
   margin: 0;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 14px 24px;
   font: var(--font);
   background-color: var(--background-color);
   color: var(--text-color);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 24px;
 }
 
+/* #region Reset */
+dd, dt {
+  margin: 0;
+  padding: 0;
+}
+button {
+  cursor: pointer;
+  border: var(--border);
+}
+/* #endregion */
+
+[role="separator"] {
+  flex: 1;
+}
 
 header {
   display: flex;
   flex-flow: row nowrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.5rem;
   h1 {
     font: var(--font-mono);
@@ -43,7 +68,71 @@ header {
       font-style: normal;
     }
   }
-  span {
+  span, dt {
     color: var(--text-muted);
   }
+
+  [role="note"] {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 0.5rem;
+    padding: 3px 10px;
+    font: var(--font-mono);
+    font-size: 12px;
+    border: var(--border);
+    border-radius: 2rem;
+    background-color: var(--background-accent);
+    pointer-events: none;
+  }
+  button[role=complementary] {
+    border-radius: 50%;
+    background-color: var(--background-accent);
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    transition: all 0.3s ease;
+    &:hover {
+      color: var(--text-color);
+      border-color: var(--text-color);
+    }
+  }
+}
+
+[role="group"]:has(button) {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 0;
+  button {
+    border-radius: .5rem;
+    background-color: var(--background-accent);
+    color: var(--text-muted);
+    font-weight: 600;
+    display: inline-flex;
+    gap: 5px;
+    padding: 5px 10px;
+
+    &[aria-pressed] {
+      background-color: var(--accent-weak);
+      color: var(--accent);
+    }
+  }
+
+  button:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  button:last-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+#download {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-weight: 600;
 }
