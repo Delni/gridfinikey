@@ -3,4 +3,4 @@ import { createHeader } from './components/header/header.js';
 import { initI18n } from './i18n.js';
 
 document.querySelector("#app").append(createHeader())
-initI18n();
+await initI18n();

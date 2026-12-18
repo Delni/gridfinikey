@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-info" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="8" r="6.5"></circle>
+        <path d="M8 7.2v4"></path>
+        <circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"></circle>
+    </symbol>
+</svg>

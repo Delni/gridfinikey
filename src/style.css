@@ -100,7 +100,7 @@ header {
   }
 }
 
-[role="group"]:has(button) {
+optgroup:has(button) {
   display: flex;
   flex-flow: row nowrap;
   gap: 0;
@@ -129,7 +129,8 @@ header {
   }
 }
 
-#download {
+input[type="submit"] {
+  border: var(--border);
   background-color: var(--accent);
   border-color: var(--accent);
   padding: 7px 12px;

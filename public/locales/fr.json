@@ -2,5 +2,10 @@
     "header": {
         "tagline": "Bacs Gridfinity pour keycaps",
         "download": "Exporter le STL"
+    },
+    "dimensions": {
+        "width": "L",
+        "depth": "P",
+        "height": "H"
     }
 }

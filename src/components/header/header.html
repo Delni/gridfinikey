@@ -2,34 +2,31 @@
     <h1>Gridfini<em>key</em></h1>
     <span data-i18n="header.tagline">Gridfinity bins for keycaps</span>
     <div role="separator"></div>
-    <div role="note">
+    <dl role="note">
         <dt data-i18n="dimensions.width">W</dt>
         <dd id="width">100</dd>
-    </div>
-    <div role="note">
+    </dl>
+    <dl role="note">
         <dt data-i18n="dimensions.depth">D</dt>
         <dd id="depth">100</dd>
-    </div>
-    <div role="note">
+    </dl>
+    <dl role="note">
         <dt data-i18n="dimensions.height">H</dt>
         <dd id="height">100</dd>
         <span>mm</span>
-    </div>
-    <div role="group">
-        <button id="lang-en" data-value="en" aria-pressed>
+    </dl>
+    <optgroup>
+        <button id="lang-en" data-value="en">
             <span aria-hidden>🇬🇧</span> EN
         </button>
         <button id="lang-fr" data-value="fr">
             <span aria-hidden>🇫🇷</span> FR
         </button>
-    </div>
+    </optgroup>
     <button role="complementary">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-            aria-hidden="true">
-            <circle cx="8" cy="8" r="6.5"></circle>
-            <path d="M8 7.2v4"></path>
-            <circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"></circle>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <use href="/spritesheet.svg#icon-info"></use>
         </svg>
     </button>
-    <button id="download" data-i18n="header.download">Export STL</button>
+    <input type="submit" id="download" data-i18n-value="header.download" value="Export STL">
 </header>
